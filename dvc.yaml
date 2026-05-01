@@ -1,0 +1,22 @@
+stages:
+  preprocess:
+    cmd: python src/preprocess.py --raw data/raw/tcga_breast_cancer.csv --out data/processed/features.csv
+    deps:
+      - src/preprocess.py
+      - data/raw/tcga_breast_cancer.csv
+    outs:
+      - data/processed/features.csv
+
+  train:
+    cmd: python src/train.py --data data/processed/features.csv --experiment tcga-biomarker-subtype --model-name tcga-biomarker-classifier --test-size ${train.test_size} --random-state ${train.random_state} --n-estimators ${train.n_estimators} --max-depth ${train.max_depth}
+    deps:
+      - src/train.py
+      - data/processed/features.csv
+    params:
+      - train.test_size
+      - train.random_state
+      - train.n_estimators
+      - train.max_depth
+    outs:
+      - reports/classification_report.json
+      - reports/confusion_matrix.png

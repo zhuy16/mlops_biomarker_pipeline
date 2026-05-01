@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Data and models
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+models/*
+!models/.gitkeep
+reports/*
+!reports/.gitkeep
+
+# MLflow and DVC artifacts
+mlruns/
+.dvc/cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
